@@ -1,22 +1,51 @@
 import { useEffect, useState } from "react";
 import BlockBoard from "../blockBoard/BlockBoard";
-import connectionsSettings from "./connections.json";
 import "./GameBoard.css";
+import { Color, getBoardConfig } from "../../util/GameInit";
 
 type Block = { label: string; color: Color };
+
 export type BoardBlock = {
     label: string;
     clicked: boolean;
     color: Color;
     solved: boolean;
 };
+
 type Connection = {
     label: string;
     color: Color;
     blocks: Block[];
     solved: boolean;
 };
-type Color = "yellow" | "green" | "blue" | "purple";
+
+// Initialize the board state
+function initialState(): { blocks: Block[]; connections: Connection[] } {
+    const boardConfig = getBoardConfig();
+    let blocks: Block[] = [];
+    let connections: Connection[] = [];
+
+    const colors: Color[] = ["yellow", "green", "blue", "purple"];
+    for (const color of colors) {
+        const colorBlocks: Block[] = [];
+
+        for (const block of boardConfig[color].blocks) {
+            colorBlocks.push({ label: block, color });
+        }
+
+        const connection: Connection = {
+            label: boardConfig[color].answer,
+            color,
+            blocks: colorBlocks,
+            solved: false,
+        };
+
+        blocks = [...blocks, ...colorBlocks];
+        connections = [...connections, connection];
+    }
+
+    return { blocks, connections };
+}
 
 export default function GameBoard() {
     const { blocks, connections: connectionsArr } = initialState();
@@ -45,33 +74,6 @@ export default function GameBoard() {
 
         setStatusMessage("Gewonnen!");
     }, [connections]);
-
-    // Get all blocks from connections.json as a single array in initial order
-    function initialState(): { blocks: Block[]; connections: Connection[] } {
-        let blocks: Block[] = [];
-        let connections: Connection[] = [];
-
-        const colors: Color[] = ["yellow", "green", "blue", "purple"];
-        for (const color of colors) {
-            const colorBlocks: Block[] = [];
-
-            for (const block of connectionsSettings[color].blocks) {
-                colorBlocks.push({ label: block, color });
-            }
-
-            const connection: Connection = {
-                label: connectionsSettings[color].answer,
-                color,
-                blocks: colorBlocks,
-                solved: false,
-            };
-
-            blocks = [...blocks, ...colorBlocks];
-            connections = [...connections, connection];
-        }
-
-        return { blocks, connections };
-    }
 
     // Credit: https://stackoverflow.com/a/12646864
     // @ts-expect-error - shuffleArray is supposed to use generic 'any' type array
@@ -204,8 +206,11 @@ export default function GameBoard() {
             <br />
             {solvedConnections.length > 0 && (
                 <div className="answer-container">
-                    {solvedConnections.map((connection, i) => (
-                        <div key={i} className={`solved ${connection.color}`}>
+                    {solvedConnections.map((connection) => (
+                        <div
+                            key={connection.label}
+                            className={`solved ${connection.color}`}
+                        >
                             {connection.label}
                         </div>
                     ))}
