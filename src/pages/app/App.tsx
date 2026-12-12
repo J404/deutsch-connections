@@ -1,11 +1,18 @@
+import "./App.css";
+import { useState } from "react";
 import GameBoard from "../../components/gameBoard/GameBoard";
+import Header from "../../components/header/Header";
+import GameConfig from "../../components/gameConfig/GameConfig";
 
 function App() {
+    const [makingGame, setMakingGame] = useState(false);
+
     return (
         <>
-            <h1>Deutsche Verbindungen</h1>
-            <h4>Machen Sie Gruppen von Vier Wörtern!</h4>
-            <GameBoard />
+            <Header onConfigClicked={() => setMakingGame(true)} />
+            <div className="centered-content">
+                {makingGame ? <GameConfig /> : <GameBoard />}
+            </div>
         </>
     );
 }

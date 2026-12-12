@@ -1,3 +1,10 @@
 html {
   font-family: Helvetica, sans-serif;
 }
+
+:root {
+    --yellow-bg: rgb(249, 223, 109);
+    --green-bg: rgb(160, 195, 90);
+    --blue-bg: rgb(176, 196, 239);
+    --purple-bg: rgb(186, 129, 197);
+}

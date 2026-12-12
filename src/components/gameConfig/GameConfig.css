@@ -1,0 +1,26 @@
+div.config-game {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+div.config-color {
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+}
+
+div.config-color.yellow {
+    background-color: var(--yellow-bg);
+}
+
+div.config-color.green {
+    background-color: var(--green-bg);
+}
+
+div.config-color.blue {
+    background-color: var(--blue-bg);
+}
+
+div.config-color.purple {
+    background-color: var(--purple-bg);
+}

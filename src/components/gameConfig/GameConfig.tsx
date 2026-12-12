@@ -1,0 +1,73 @@
+import "./GameConfig.css";
+import { useState } from "react";
+import { BoardConfig, Color, DEFAULT_STATE, getShareUrl } from "../../util/GameInit";
+
+export default function GameConfig() {
+    const [gameConfig, setGameConfig] = useState(DEFAULT_STATE);
+    const shareUrl = getShareUrl(gameConfig);
+
+    function onAnswerUpdate(color: Color, newAnswer: string) {
+        const newGameConfig = structuredClone(gameConfig);
+        newGameConfig[color].answer = newAnswer;
+        setGameConfig(newGameConfig);
+    }
+
+    function onBlockUpdate(blockId: string, newLabel: string) {
+        const newGameConfig = structuredClone(gameConfig);
+
+        Object.values(newGameConfig).forEach((colorConfig) => {
+            const block = colorConfig.blocks.find(
+                (block) => block.id === blockId,
+            );
+            if (block) {
+                block.label = newLabel;
+            }
+        });
+
+        setGameConfig(newGameConfig);
+    }
+
+    return (
+        <div className="custom-game">
+            <div className="config-game">
+                {Object.entries(gameConfig).map(([color, config]) => (
+                    <div key={color} className={"config-color " + color}>
+                        <h3>{color}</h3>
+                        <p>Verbindung: </p>
+                        <input
+                            type="text"
+                            value={config.answer}
+                            onChange={(e) =>
+                                onAnswerUpdate(color as Color, e.target.value)
+                            }
+                        />
+                        <p>Wörter</p>
+                        {config.blocks.map((block) => (
+                            <div key={block.id}>
+                                <input
+                                    type="text"
+                                    value={block.label}
+                                    onChange={(e) =>
+                                        onBlockUpdate(block.id, e.target.value)
+                                    }
+                                />
+                            </div>
+                        ))}
+                    </div>
+                ))}
+            </div>
+            <div className="share-game">
+                <p>Teilen:</p>
+                <input type="text" readOnly value={shareUrl} />
+                <button onClick={() => navigator.clipboard.writeText(shareUrl)}>
+                    In Zwischenablage kopieren
+                </button>
+            </div>
+        </div>
+    );
+}
+
+function validateGameConfig(gameConfig: BoardConfig): boolean {
+    // TODO
+    return true;
+}

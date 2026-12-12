@@ -1,9 +1,3 @@
-.game-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
 button {
     border-radius: 0.75rem;
     background: none;

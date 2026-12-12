@@ -30,7 +30,7 @@ function initialState(): { blocks: Block[]; connections: Connection[] } {
         const colorBlocks: Block[] = [];
 
         for (const block of boardConfig[color].blocks) {
-            colorBlocks.push({ label: block, color });
+            colorBlocks.push({ label: block.label, color });
         }
 
         const connection: Connection = {

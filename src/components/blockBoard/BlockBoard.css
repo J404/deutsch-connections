@@ -19,22 +19,22 @@
 }
 
 .cell.yellow {
-    background-color: rgb(249, 223, 109);
+    background-color: var(--yellow-bg);
     color: black;
 }
 
 .cell.green {
-    background-color: rgb(160, 195, 90);
+    background-color: var(--green-bg);
     color: black;
 }
 
 .cell.blue {
-    background-color: rgb(176, 196, 239);
+    background-color: var(--blue-bg);
     color: black;
 }
 
 .cell.purple {
-    background-color: rgb(186, 129, 197);
+    background-color: var(--purple-bg);
     color: black;
 }
 
