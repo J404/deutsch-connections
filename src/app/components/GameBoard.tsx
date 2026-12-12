@@ -189,29 +189,40 @@ export default function GameBoard() {
 
     return (
         <div className="game-container">
-            <BlockBoard
-                blocks={boardBlocks}
-                onBlockClicked={handleBlockClick}
-            />
-            <button
-                onClick={checkSelected}
-                disabled={clickedBlocks.length != 4}
-            >
-                Submit
-            </button>
+            <div className="game-board">
+                {solvedConnections.length > 0 && (
+                    <div className="answer-container">
+                        {solvedConnections.map((connection) => (
+                            <div
+                                key={connection.label}
+                                className={`solved ${connection.color}`}
+                            >
+                                <span className="title">
+                                    {connection.label}
+                                </span>
+                                <span className="blocks">
+                                    {connection.blocks
+                                        .map((block) => block.label)
+                                        .join(" - ")}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+                )}
+                <BlockBoard
+                    blocks={boardBlocks}
+                    onBlockClicked={handleBlockClick}
+                />
+            </div>
+            <div>
+                <button
+                    onClick={checkSelected}
+                    disabled={clickedBlocks.length != 4}
+                >
+                    Prüfen
+                </button>
+            </div>
             <span className="status-message">{statusMessage}</span>
-            {solvedConnections.length > 0 && (
-                <div className="answer-container">
-                    {solvedConnections.map((connection) => (
-                        <div
-                            key={connection.label}
-                            className={`solved ${connection.color}`}
-                        >
-                            {connection.label}
-                        </div>
-                    ))}
-                </div>
-            )}
         </div>
     );
 }

@@ -7,23 +7,16 @@ div.game-container {
         font-style: italic;
     }
 
-    div.answer-container {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
+    button {
+        border: none;
+        border-radius: 1rem;
+        padding: 1rem;
+        background-color: #272727;
+        color: white;
+        transition: background-color 0.125s ease-in-out;
 
-        & > div.solved {
-            border-radius: 0.5rem;
-            padding: 1rem;
-            font-weight: bold;
-            text-align: center;
-
-            @each $color-name, $color-value in $block-colors {
-                &.#{$color-name} {
-                    background-color: $color-value;
-                    color: black;
-                }
-            }
+        &:disabled {
+            background-color: #27272750;
         }
     }
 }
