@@ -36,8 +36,6 @@ export default function GameConfig() {
             <div className="config-game">
                 {Object.entries(gameConfig).map(([color, config]) => (
                     <div key={color} className={"config-color " + color}>
-                        <h3>{color}</h3>
-                        <p>Verbindung: </p>
                         <input
                             type="text"
                             value={config.answer}
@@ -45,18 +43,22 @@ export default function GameConfig() {
                                 onAnswerUpdate(color as Color, e.target.value)
                             }
                         />
-                        <p>Wörter</p>
-                        {config.blocks.map((block) => (
-                            <div key={block.id}>
-                                <input
-                                    type="text"
-                                    value={block.label}
-                                    onChange={(e) =>
-                                        onBlockUpdate(block.id, e.target.value)
-                                    }
-                                />
-                            </div>
-                        ))}
+                        <div className="blocks">
+                            {config.blocks.map((block) => (
+                                <div key={block.id} className="block">
+                                    <input
+                                        type="text"
+                                        value={block.label}
+                                        onChange={(e) =>
+                                            onBlockUpdate(
+                                                block.id,
+                                                e.target.value,
+                                            )
+                                        }
+                                    />
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 ))}
             </div>

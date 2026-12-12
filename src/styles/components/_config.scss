@@ -1,16 +1,65 @@
-div.config-game {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 1rem;
+div.custom-game {
+    width: 100%;
 
-    & > div.config-color {
-        padding: 0.5rem;
-        border-radius: 0.5rem;
+    div.config-game {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
 
-        @each $color-name, $color-value in $block-colors {
-            &.#{$color-name} {
-                background-color: $color-value;
+        @media (max-width: 415px) {
+            grid-template-columns: 1fr;
+        }
+
+        & > div.config-color {
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            background-color: white;
+            border: 1px solid #e5e7eb;
+
+            @each $color-name, $color-value in $block-colors {
+                &.#{$color-name} {
+                    box-shadow: 0 -0.5rem $color-value;
+
+                    & > input:active,
+                    & > input:focus {
+                        outline: none;
+                        border-color: $color-value;
+                    }
+                }
+            }
+
+            & > input {
+                font-size: 1.5rem;
+                border: none;
+                border-bottom: 1px solid #858585;
+                transition: border-color 0.25s ease-in-out;
+            }
+
+            & > .blocks {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.25rem;
+                margin-top: 1.5rem;
+
+                & > .block {
+                    border: 1px solid #e0e1db;
+                    background-color: #f7f6f2;
+                    border-radius: 0.25rem;
+                    padding: 0.25rem;
+
+                    & > input {
+                        background-color: #f7f6f2;
+                        transition: border 0.25s ease-in-out;
+                        border: none;
+                        border-bottom: 1px solid transparent;
+
+                        &:active,
+                        &:focus {
+                            outline: none;
+                            border-bottom: 1px solid #858585;
+                        }
+                    }
+                }
             }
         }
     }
