@@ -1,4 +1,4 @@
-import { BoardBlock } from "./gameBoard/GameBoard";
+import { BoardBlock } from "./GameBoard";
 
 interface BlockBoardProps {
     blocks: BoardBlock[];

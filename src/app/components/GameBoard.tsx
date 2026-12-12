@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import BlockBoard from "../BlockBoard";
-import "./GameBoard.css";
-import { Color, getBoardConfig } from "../../../util/GameInit";
+import BlockBoard from "./BlockBoard";
+import { Color, getBoardConfig } from "../../util/GameInit";
 
 type Block = { label: string; color: Color };
 
@@ -194,16 +193,13 @@ export default function GameBoard() {
                 blocks={boardBlocks}
                 onBlockClicked={handleBlockClick}
             />
-            <br />
             <button
                 onClick={checkSelected}
                 disabled={clickedBlocks.length != 4}
             >
                 Submit
             </button>
-            <br />
             <span className="status-message">{statusMessage}</span>
-            <br />
             {solvedConnections.length > 0 && (
                 <div className="answer-container">
                     {solvedConnections.map((connection) => (

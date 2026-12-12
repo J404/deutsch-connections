@@ -1,6 +1,6 @@
 import "./App.css";
 import { useState } from "react";
-import GameBoard from "../../components/gameBoard/GameBoard";
+import GameBoard from "../../components/GameBoard";
 import Header from "../../components/header/Header";
 import GameConfig from "../../components/gameConfig/GameConfig";
 

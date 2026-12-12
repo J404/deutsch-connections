@@ -1,0 +1,29 @@
+div.game-container {
+    display: flex;
+    flex-direction: column;
+
+    span.status-message {
+        color: #f56056;
+        font-style: italic;
+    }
+
+    div.answer-container {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        & > div.solved {
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-weight: bold;
+            text-align: center;
+
+            @each $color-name, $color-value in $block-colors {
+                &.#{$color-name} {
+                    background-color: $color-value;
+                    color: black;
+                }
+            }
+        }
+    }
+}
