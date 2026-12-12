@@ -1,6 +1,7 @@
 import "./Header.css";
 
 interface HeaderProps {
+    playingGame: boolean;
     onConfigClicked: () => void;
 }
 
@@ -13,7 +14,9 @@ export default function Header(props: HeaderProps) {
             </div>
             <div className="right-content">
                 <a href="#" onClick={props.onConfigClicked}>
-                    Machen Ihr eigenes Spiel!
+                    {props.playingGame
+                        ? "Machen Ihr eigenes Spiel!"
+                        : "Zurück zum Spiel!"}
                 </a>
             </div>
         </div>

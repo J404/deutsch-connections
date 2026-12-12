@@ -9,7 +9,12 @@ function App() {
 
     return (
         <>
-            <Header onConfigClicked={() => setMakingGame(true)} />
+            <Header
+                playingGame={!makingGame}
+                onConfigClicked={() =>
+                    setMakingGame((makingGame) => !makingGame)
+                }
+            />
             <div className="centered-content">
                 {makingGame ? <GameConfig /> : <GameBoard />}
             </div>
