@@ -6,6 +6,22 @@ div.game-container {
     border: 1px solid #e5e7eb;
     padding: 1rem;
 
+    @media (max-width: 600px) {
+        padding: 1rem 0.125rem;
+
+        & > div.game-board {
+            margin: 0.5rem 0 !important;
+        }
+
+        & .block-container {
+            gap: 0.25rem !important;
+
+            & .cell {
+                padding: 0.5rem !important;
+            }
+        }
+    }
+
     & > div.game-board {
         margin: 0.5rem;
 
@@ -50,6 +66,9 @@ div.game-container {
             gap: $cell-gap;
 
             & > div.cell {
+                display: flex;
+                align-items: center;
+                justify-content: center;
                 border-radius: 0.5rem;
                 padding: 1rem;
                 text-align: center;

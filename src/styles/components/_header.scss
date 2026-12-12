@@ -3,6 +3,7 @@ div.header {
     flex-direction: row;
     justify-content: space-between;
     margin: 0.5rem;
+    margin-top: 0;
     padding: 0.5rem;
     border-bottom: 1px solid #e5e7eb;
 
@@ -43,5 +44,9 @@ div.header {
             margin: 0; // Remove default margin
             font-weight: 600;
         }
+    }
+
+    & > div.right-content {
+        text-align: right;
     }
 }
