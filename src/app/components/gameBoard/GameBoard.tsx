@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import BlockBoard from "../blockBoard/BlockBoard";
 import "./GameBoard.css";
-import { Color, getBoardConfig } from "../../util/GameInit";
+import { Color, getBoardConfig } from "../../../util/GameInit";
 
 type Block = { label: string; color: Color };
 

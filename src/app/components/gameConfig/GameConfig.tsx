@@ -1,6 +1,11 @@
 import "./GameConfig.css";
 import { useState } from "react";
-import { BoardConfig, Color, DEFAULT_STATE, getShareUrl } from "../../util/GameInit";
+import {
+    BoardConfig,
+    Color,
+    DEFAULT_STATE,
+    getShareUrl,
+} from "../../../util/GameInit";
 
 export default function GameConfig() {
     const [gameConfig, setGameConfig] = useState(DEFAULT_STATE);
