@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-    BoardConfig,
     Color,
     DEFAULT_STATE,
     getShareUrl,
@@ -77,7 +76,7 @@ export default function GameConfig() {
     );
 }
 
-function validateGameConfig(gameConfig: BoardConfig): boolean {
-    // TODO
-    return true;
-}
+// TODO: implement this one day
+// function validateGameConfig(gameConfig: BoardConfig): boolean {
+//     return true;
+// }

@@ -5,8 +5,9 @@ div.game-container {
     border-radius: 0.5rem;
     border: 1px solid #e5e7eb;
     padding: 1rem;
+    width: 100%;
 
-    @media (max-width: 600px) {
+    @media (max-width: $small-screen-size) {
         padding: 1rem 0.125rem;
 
         & > div.game-board {
@@ -63,6 +64,7 @@ div.game-container {
         & > div.block-container {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 1fr;
             gap: $cell-gap;
 
             & > div.cell {
