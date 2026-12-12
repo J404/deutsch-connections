@@ -1,0 +1,30 @@
+div.block-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+
+    & > div.cell {
+        border-radius: 0.5rem;
+        padding: 1rem;
+        margin: 0.5rem;
+        text-align: center;
+        background-color: rgb(239, 239, 230);
+        color: black;
+        font-weight: bold;
+
+        &:hover {
+            cursor: pointer;
+        }
+
+        @each $color-name, $color-value in $block-colors {
+            &.#{$color-name} {
+                background-color: $color-value;
+            }
+        }
+
+        &.active {
+            background-color: rgb(90, 89, 78);
+            color: white;
+        }
+    }
+}

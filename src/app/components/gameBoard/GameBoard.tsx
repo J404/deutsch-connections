@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import BlockBoard from "../blockBoard/BlockBoard";
+import BlockBoard from "../BlockBoard";
 import "./GameBoard.css";
 import { Color, getBoardConfig } from "../../../util/GameInit";
 

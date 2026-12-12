@@ -1,5 +1,4 @@
-import "./BlockBoard.css";
-import { BoardBlock } from "../gameBoard/GameBoard";
+import { BoardBlock } from "./gameBoard/GameBoard";
 
 interface BlockBoardProps {
     blocks: BoardBlock[];
