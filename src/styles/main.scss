@@ -16,7 +16,7 @@ div.main-content {
     margin: 1rem;
 
     & > h1 {
-        font-family: "Playfair Display", serif;
+        font-family: $header-font;
         margin-bottom: 0;
     }
 }

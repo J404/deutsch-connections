@@ -63,11 +63,15 @@ export default function GameConfig() {
                 ))}
             </div>
             <div className="share-game">
-                <p>Teilen:</p>
-                <input type="text" readOnly value={shareUrl} />
-                <button onClick={() => navigator.clipboard.writeText(shareUrl)}>
-                    In Zwischenablage kopieren
-                </button>
+                <h3>Teilen mit Freunden!</h3>
+                <div className="share-info">
+                    <input type="text" readOnly value={shareUrl} />
+                    <button
+                        onClick={() => navigator.clipboard.writeText(shareUrl)}
+                    >
+                        Spiellink kopieren
+                    </button>
+                </div>
             </div>
         </div>
     );
