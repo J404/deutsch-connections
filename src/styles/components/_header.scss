@@ -2,4 +2,46 @@ div.header {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    margin: 0.5rem;
+    padding: 0.5rem;
+    border-bottom: 1px solid #e5e7eb;
+
+    & > div.left-content {
+        display: flex;
+        flex-direction: row;
+        gap: 0.5rem;
+        align-items: center;
+
+        & > div.logo {
+            width: 1.5rem;
+            height: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.125rem;
+            transform: rotate(-4deg);
+
+            & > i {
+                display: block;
+                border-radius: 0.125rem;
+
+                &:nth-child(1) {
+                    background-color: $yellow;
+                }
+                &:nth-child(2) {
+                    background-color: $green;
+                }
+                &:nth-child(3) {
+                    background-color: $blue;
+                }
+                &:nth-child(4) {
+                    background-color: $purple;
+                }
+            }
+        }
+
+        & > h4 {
+            margin: 0; // Remove default margin
+            font-weight: 600;
+        }
+    }
 }
