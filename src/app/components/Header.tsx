@@ -1,5 +1,3 @@
-import "./Header.css";
-
 interface HeaderProps {
     playingGame: boolean;
     onConfigClicked: () => void;
