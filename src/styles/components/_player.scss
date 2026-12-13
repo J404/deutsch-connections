@@ -2,9 +2,30 @@ div.game-container {
     display: flex;
     flex-direction: column;
 
-    span.status-message {
-        color: #f56056;
-        font-style: italic;
+    div.status-bar {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.5rem;
+        color: #272727;
+        text-align: center;
+
+        & > .guess-feedback {
+            color: #f56056;
+            font-style: italic;
+        }
+
+        & > * {
+            flex: 1;
+        }
+
+        & > :first-child {
+            text-align: left;
+        }
+
+        & > :last-child {
+            text-align: right;
+        }
     }
 
     button {

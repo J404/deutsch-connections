@@ -214,6 +214,11 @@ export default function GameBoard() {
                     onBlockClicked={handleBlockClick}
                 />
             </div>
+            <div className="status-bar">
+                <div>Wählen Sie vier Wörter aus</div>
+                <div className="guess-feedback">{statusMessage}</div>
+                <div>{solvedConnections.length} von 4 Gruppen gefunden</div>
+            </div>
             <div>
                 <button
                     onClick={checkSelected}
@@ -222,7 +227,6 @@ export default function GameBoard() {
                     Prüfen
                 </button>
             </div>
-            <span className="status-message">{statusMessage}</span>
         </div>
     );
 }
