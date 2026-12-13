@@ -4,20 +4,6 @@ A rather simple NYT Connections clone meant to be used as a learning tool for th
 
 ## Usage
 
-If someone actually stumbles across this, just clone the repo and run with `npm run dev`. To change the words, edit [connections.json](./src/connections.json). The format should look like:
+If someone actually stumbles across this: 
 
-```json
-{
-  "{farbe}": {
-    "answer": "Antwort steht hier",
-    "blocks": [
-      "Hinweis 1",
-      "Hinweis 2",
-      ...
-    ]
-  }
-  ...
-}
-```
-
-Where `{farbe}` is one of `yellow`, `green`, `blue`, and `purple`. These colors are the only colors and must all be defined.
+Run the repo with `npm run dev` or build and host statically somewhere.
